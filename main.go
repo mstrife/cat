@@ -42,9 +42,9 @@ func main() {
 // ReadOut outputs all of the input from the given io Reader interface.
 func ReadOut(ioReader io.Reader) {
 	// TeeReader sends without any buffering
-	// r := io.TeeReader(ioReader, os.Stdout)
-	// _, err := io.ReadAll(r)
-	_, err := io.Copy(os.Stdout, ioReader)
+	r := io.TeeReader(ioReader, os.Stdout)
+	_, err := io.ReadAll(r)
+	// _, err := io.Copy(os.Stdout, ioReader)
 	if err != nil {
 		log.Fatal(err)
 	}
